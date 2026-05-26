@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:skillhub.cn)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://skillhub.cn/install/skillhub.md\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://skillhub-1388575217.cos.ap-guangzhou.myqcloud.com/install/install.sh\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(New-Item *)",
+      "PowerShell(Join-Path *)",
+      "PowerShell(Set-Location *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell($binDir = \"$env:USERPROFILE\\\\.local\\\\bin\"; try { $userPath = [Environment]::GetEnvironmentVariable\\(\"PATH\", \"User\"\\); if \\($userPath -notmatch [Regex]::Escape\\($binDir\\)\\) { [Environment]::SetEnvironmentVariable\\(\"PATH\", \"$userPath;$binDir\", \"User\"\\); Write-Host \"Added to user PATH: $binDir\" } else { Write-Host \"Already in PATH\" } } catch { Write-Host \"Error: $_\" })",
+      "PowerShell(Get-Command *)",
+      "PowerShell($env:PATH = \"$env:PATH;$env:USERPROFILE\\\\.local\\\\bin\"; python3 \"$env:USERPROFILE\\\\.skillhub\\\\skills_store_cli.py\" --help)",
+      "PowerShell(python3 \"$env:USERPROFILE\\\\.skillhub\\\\skills_store_cli.py\" search calendar)",
+      "PowerShell(python \"$env:USERPROFILE\\\\.skillhub\\\\skills_store_cli.py\" search calendar 2>&1)",
+      "PowerShell(& \"$env:USERPROFILE\\\\.local\\\\bin\\\\skillhub.cmd\" search calendar)"
+    ]
+  }
+}
